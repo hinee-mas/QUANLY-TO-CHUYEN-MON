@@ -349,7 +349,7 @@ document.getElementById("cls").onclick=function(){document.getElementById("dlgS"
 ["school","team"].forEach(function(id){var el=document.getElementById(id);el.value=S[id]||"";el.oninput=function(){S[id]=el.value;save();brandUpd()}});
 document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
 /* DÁN URL WEB APP VÀO GIỮA HAI DẤU NHÁY KÉP BÊN DƯỚI (cách này ai mở trang cũng tự kết nối) */
-var DEFAULT_URL="",DEFAULT_KEY="89892026";
+var DEFAULT_URL="https://script.google.com/macros/s/AKfycbxzYBS-oSIk1kxhZStuZ7qsLie9GoVCeulLiO0vrD3cErzQcBHtmoJHUau_xyxjaN7iZA/exec",DEFAULT_KEY="89892026";
 var tm,quiet=false;
 function stt(t){document.getElementById("stt").textContent=t;document.getElementById("sst").textContent=t}
 function sched(){if(!S.url||quiet)return;clearTimeout(tm);tm=setTimeout(push,1500)}
