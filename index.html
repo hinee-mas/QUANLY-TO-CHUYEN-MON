@@ -217,7 +217,9 @@ function onSheets(id,sh,err){var msg=document.getElementById("im_"+id),run=docum
    var m=mod(id),best=null;sh.forEach(function(s){var r=toRows(m,s.a);if(!best||r.hit>best.hit)best=r});
    if(!best||!best.hit){msg.textContent="Không khớp cột nào. Dòng đầu của tệp phải là tên cột như trong tệp mẫu.";return}
    PEND[id]=best.rows;msg.textContent="Đọc được "+best.rows.length+" dòng, khớp "+best.hit+"/"+best.cols+" cột. Bấm “Chạy nhập dữ liệu” để nạp.";run.disabled=false}
-function fetchSheets(u,id,cb){var g=u.match(/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/),bin=false,url=u;
+function fetchSheets(u,id,cb){if(/drive\.google\.com\/drive\/(u\/\d+\/)?folders\//.test(u)){cb(null,"Đây là liên kết thư mục Google Drive nên trang không đọc được. Hãy mở tệp bảng tính nằm trong thư mục (Google Trang tính), bấm Chia sẻ > “Bất kỳ ai có liên kết”, rồi dán liên kết của tệp đó.");return}
+ if(/drive\.google\.com\/(file\/d\/|open\?id=)/.test(u)){cb(null,"Đây là liên kết tệp trên Drive, trình duyệt thường không cho trang đọc trực tiếp. Hãy mở tệp bằng Google Trang tính (nếu là .xlsx: Tệp > Lưu thành Google Trang tính), chia sẻ “Bất kỳ ai có liên kết” rồi dán liên kết Trang tính.");return}
+ var g=u.match(/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/),bin=false,url=u;
  if(g){var gid=(u.match(/[#&?]gid=(\d+)/)||[])[1];if(id==="all"){url="https://docs.google.com/spreadsheets/d/"+g[1]+"/export?format=xlsx";bin=true}else url="https://docs.google.com/spreadsheets/d/"+g[1]+"/gviz/tq?tqx=out:csv"+(gid?"&gid="+gid:"")}
  else bin=/\.xlsx?(\?|$)/i.test(u);
  if(bin&&!window.XLSX){cb(null,"Cần kết nối internet để đọc tệp Excel.");return}
@@ -353,7 +355,7 @@ document.getElementById("cls").onclick=function(){document.getElementById("dlgS"
 ["school","team"].forEach(function(id){var el=document.getElementById(id);el.value=S[id]||"";el.oninput=function(){S[id]=el.value;save();brandUpd()}});
 document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
 /* DÁN URL WEB APP VÀO GIỮA HAI DẤU NHÁY KÉP BÊN DƯỚI (cách này ai mở trang cũng tự kết nối) */
-var DEFAULT_URL="https://script.google.com/macros/s/AKfycbxzYBS-oSIk1kxhZStuZ7qsLie9GoVCeulLiO0vrD3cErzQcBHtmoJHUau_xyxjaN7iZA/exec";
+var DEFAULT_URL="";
 var tm,quiet=false,VIEW=null,PULLED=false;
 (function(){var p=new URLSearchParams(location.hash.slice(1));if(p.get("xem")&&p.get("u"))VIEW={k:p.get("xem"),u:p.get("u")}})();
 function isAdmin(){return !VIEW&&!!(S.key||"").trim()}
