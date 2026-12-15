@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tổ chuyên môn số – Quản trị 10 trong 1</title>
+<meta name="claude:search" content="Ứng dụng web quản lý tổ chuyên môn trường học gồm 10 phân hệ: tổng quan, giáo viên và năng lực số, kế hoạch, dự giờ, kiểm tra khảo sát, sinh hoạt chuyên môn, học liệu số, sản phẩm số, nhật ký dùng AI, báo cáo KPI tự động. Dùng để quản trị chuyên môn và chuyển đổi số. Giao diện xanh lục và vàng đất, có chế độ tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f1;--sf:#fff;--tx:#1d2b24;--mu:#5d6f65;--ac:#1f6b4f;--ac2:#c98a1b;--ln:#d6dfd8;--ok:#1f6b4f;--bad:#b3402f}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121a16;--sf:#1b2621;--tx:#e6efe9;--mu:#9bb0a3;--ac:#5bc79a;--ac2:#e0a63a;--ln:#2c3b33;--ok:#5bc79a;--bad:#e8806f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121a16;--sf:#1b2621;--tx:#e6efe9;--mu:#9bb0a3;--ac:#5bc79a;--ac2:#e0a63a;--ln:#2c3b33;--ok:#5bc79a;--bad:#e8806f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+header{padding:20px 16px 8px;max-width:1080px;margin:0 auto}
+h1{font:700 1.55rem/1.25 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{color:var(--mu);font-size:.92rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub input{font:inherit;border:0;border-bottom:1px dashed var(--ln);background:transparent;color:var(--tx);padding:2px 4px;min-width:0;width:15em;max-width:100%}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1080px;margin:0 auto}
+nav button{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme="dark"] nav button[aria-selected=true]{color:#0c1511}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[aria-selected=true]{color:#0c1511}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:8px 16px 40px}
+h2{font:700 1.2rem Georgia,serif;margin:8px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 1.7rem Georgia,serif;color:var(--ac)}
+.kpi span{color:var(--mu);font-size:.85rem}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--ac2)}
+.track{background:var(--bg);border-radius:6px}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mu);gap:3px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px}
+textarea{min-height:72px;resize:vertical}
+.btn{border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;background:var(--ac);color:#fff}
+:root[data-theme="dark"] .btn{color:#0c1511}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0c1511}}
+.btn.g{background:transparent;color:var(--mu);border:1px solid var(--ln)}
+.btn.d{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:4px 10px;font-size:.8rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mu);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--ln);font-size:.8rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.empty{color:var(--mu);padding:12px 0}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:14px;margin:0}
+.note{color:var(--mu);font-size:.85rem}
+.bar{grid-template-columns:minmax(90px,190px) 1fr 34px!important}
+.hero{background:linear-gradient(135deg,#174f3b,#0f3a2b);color:#fff;border-radius:14px;padding:20px;margin-bottom:14px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hero h2{color:#fff;margin:0 0 4px}.hero p{margin:0;opacity:.85;font-size:.92rem}
+.idx{text-align:center;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 22px}
+.idx b{display:block;font:700 2.6rem/1.1 Georgia,serif;color:#f4c969}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.ring{text-align:center}.ring>div{width:104px;height:104px;border-radius:50%;margin:0 auto 6px;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--ln) 0);display:grid;place-items:center}
+.ring>div b{width:78px;height:78px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font:700 1.2rem Georgia,serif}
+.ring span{font-size:.85rem;color:var(--mu)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.al{padding:7px 10px;border-left:4px solid var(--ac2);background:var(--bg);border-radius:6px;margin:6px 0;font-size:.9rem}
+.al.ok{border-color:var(--ok)}
+.sync{margin-top:6px}.sync input{width:14em}
+@media print{nav,.row,form,header .sub input{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+<h1>Tổ chuyên môn số: mười phân hệ trong một ứng dụng</h1>
+<div class="sub"><span>Trường</span><input id="school" placeholder="Nhập tên trường"><span>Tổ</span><input id="team" placeholder="Nhập tên tổ" style="width:10em"><button class="btn g" id="theme" style="padding:3px 10px">Sáng/Tối</button></div>
+<div class="sub sync"><span>Kết nối Google Trang tính</span><input id="url" placeholder="Dán URL Web App của Apps Script" style="width:22em"><input id="key" type="password" placeholder="Mã bảo vệ (nếu có)" style="width:10em"><button class="btn g" id="pull" style="padding:4px 12px">Tải về</button><button class="btn" id="push" style="padding:4px 12px">Lưu lên</button><span id="stt" class="note"></span></div>
+</header>
+<nav id="nav" role="tablist"></nav>
+<main id="main"></main>
+
+<script>
+var MODS=[
+{id:"gv",n:"Giáo viên và năng lực số",f:[["name","Họ và tên","text"],["role","Nhiệm vụ","text"],["level","Mức năng lực số","sel",["Cơ bản","Vận dụng","Sáng tạo"]],["tools","Công cụ số thành thạo","text"],["pair","Cặp đồng hành","text"]]},
+{id:"task",n:"Kế hoạch và công việc",f:[["title","Công việc","text"],["owner","Phụ trách","text"],["due","Hạn hoàn thành","date"],["st","Trạng thái","sel",["Chưa làm","Đang làm","Hoàn thành"]]]},
+{id:"obs",n:"Dự giờ, thao giảng",f:[["date","Ngày","date"],["teacher","Giáo viên","text"],["lesson","Bài dạy","text"],["score","Điểm (thang 10)","num"],["cmt","Nhận xét, góp ý","area"]]},
+{id:"test",n:"Kiểm tra, khảo sát",f:[["name","Nội dung","text"],["cls","Khối, lớp","text"],["date","Ngày","date"],["avg","Điểm trung bình","num"],["pass","Tỉ lệ đạt (%)","num"]]},
+{id:"meet",n:"Sinh hoạt chuyên môn",f:[["date","Ngày","date"],["topic","Chuyên đề","text"],["att","Số người dự","num"],["res","Kết luận, nhiệm vụ giao","area"]]},
+{id:"res",n:"Học liệu số",f:[["title","Tên học liệu","text"],["type","Loại","sel",["Bài giảng điện tử","Video","Phiếu bài tập","Trò chơi","Đề kiểm tra"]],["author","Tác giả","text"],["link","Đường dẫn","text"]]},
+{id:"prod",n:"Sản phẩm số, sáng kiến",f:[["name","Tên sản phẩm","text"],["owner","Tác giả","text"],["prob","Vấn đề thực tiễn","area"],["out","Kết quả đo được","area"]]},
+{id:"ai",n:"Nhật ký dùng AI",f:[["date","Ngày","date"],["teacher","Giáo viên","text"],["use","Mục đích dùng AI","text"],["stage","Khâu quy trình","sel",["Soạn","Kiểm","Duyệt","Dùng"]],["min","Thời gian tiết kiệm (phút)","num"],["chk","Đã kiểm chứng nội dung?","sel",["Đã kiểm chứng","Chưa kiểm chứng"]]]}
+];
+var TABS=[["dash","Tổng quan"]].concat(MODS.map(function(m){return [m.id,m.n]})).concat([["rep","Báo cáo và KPI"]]);
+var D={},S={},cur="dash";
+function load(){try{D=JSON.parse(localStorage.getItem("tcm_d")||"null");S=JSON.parse(localStorage.getItem("tcm_s")||"{}")||{}}catch(e){D=null}
+ if(!D){D={};MODS.forEach(function(m){D[m.id]=[]});seed()}}
+function save(){sched();try{localStorage.setItem("tcm_d",JSON.stringify(D));localStorage.setItem("tcm_s",JSON.stringify(S))}catch(e){}}
+function seed(){var s=function(id,o){o.sample=1;D[id].push(o)};
+ s("gv",{name:"Giáo viên A",role:"Tổ phó",level:"Sáng tạo",tools:"Canva, AI",pair:"Giáo viên C"});
+ s("gv",{name:"Giáo viên B",role:"Giáo viên",level:"Vận dụng",tools:"PowerPoint",pair:""});
+ s("gv",{name:"Giáo viên C",role:"Giáo viên",level:"Cơ bản",tools:"Word",pair:"Giáo viên A"});
+ s("task",{title:"Xây dựng kế hoạch chuyên môn học kì II",owner:"Tổ trưởng",due:"2027-01-10",st:"Đang làm"});
+ s("task",{title:"Tập huấn sử dụng AI an toàn",owner:"Giáo viên A",due:"2026-12-10",st:"Hoàn thành"});
+ s("obs",{date:"2026-12-05",teacher:"Giáo viên B",lesson:"Unit 5 – Lesson 2",score:"8.5",cmt:"Tổ chức hoạt động nhóm hiệu quả"});
+ s("test",{name:"Khảo sát giữa kì I",cls:"Khối 4",date:"2026-11-10",avg:"7.4",pass:"92"});
+ s("meet",{date:"2026-12-01",topic:"Ứng dụng AI trong thiết kế học liệu",att:"6",res:"Thống nhất quy trình Soạn – Kiểm – Duyệt – Dùng"});
+ s("res",{title:"Bộ thẻ từ vựng Unit 5",type:"Bài giảng điện tử",author:"Giáo viên A",link:""});
+ s("prod",{name:"Sổ tay mẫu câu giao tiếp lớp học",owner:"Giáo viên A",prob:"Học sinh ngại nói tiếng Anh",out:"Tăng số học sinh chủ động giao tiếp"});
+ s("ai",{date:"2026-12-03",teacher:"Giáo viên A",use:"Gợi ý hoạt động khởi động",stage:"Dùng",min:"40",chk:"Đã kiểm chứng"});
+ s("ai",{date:"2026-12-08",teacher:"Giáo viên B",use:"Soạn phiếu bài tập phân hóa",stage:"Kiểm",min:"30",chk:"Đã kiểm chứng"})}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n}
+function avg(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
+function f1(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+function stats(){var g=D.gv,t=D.task,done=t.filter(function(x){return x.st==="Hoàn thành"}).length;
+ var lv={"Cơ bản":0,"Vận dụng":0,"Sáng tạo":0};g.forEach(function(x){lv[x.level]=(lv[x.level]||0)+1});
+ var ai=D.ai;return{gv:g.length,lv:lv,task:t.length,done:done,pct:t.length?Math.round(done*100/t.length):0,
+ obs:D.obs.length,obsAvg:avg(D.obs.map(function(x){return num(x.score)})),test:D.test.length,pass:avg(D.test.map(function(x){return num(x.pass)})),
+ meet:D.meet.length,res:D.res.length,prod:D.prod.length,ai:ai.length,min:ai.reduce(function(s,x){return s+num(x.min)},0),
+ chk:ai.length?Math.round(ai.filter(function(x){return x.chk==="Đã kiểm chứng"}).length*100/ai.length):0,
+ high:g.length?Math.round((lv["Vận dụng"]+lv["Sáng tạo"])*100/g.length):0}}
+function bars(o,total){return Object.keys(o).map(function(k){var p=total?o[k]*100/total:0;return '<div class="bar"><span>'+esc(k)+'</span><div class="track"><i style="width:'+p+'%"></i></div><b>'+o[k]+'</b></div>'}).join("")}
+function ring(p,l){p=Math.max(0,Math.min(100,Math.round(p)));return '<div class="ring" style="--p:'+p+'"><div><b>'+p+'%</b></div><span>'+l+'</span></div>'}
+function tstat(){return D.gv.map(function(g){var n=(g.name||"").trim(),ob=D.obs.filter(function(x){return(x.teacher||"").trim()===n}),tk=D.task.filter(function(x){return(x.owner||"").trim()===n}),ai=D.ai.filter(function(x){return(x.teacher||"").trim()===n});
+ return {n:n,lv:g.level,ob:ob.length,sc:ob.length?f1(avg(ob.map(function(x){return num(x.score)}))):"–",tk:tk.filter(function(x){return x.st==="Hoàn thành"}).length+"/"+tk.length,ai:ai.reduce(function(a,x){return a+num(x.min)},0),pr:D.prod.filter(function(x){return(x.owner||"").trim()===n}).length}})}
+function dash(){var s=stats(),today=new Date().toISOString().slice(0,10),idx=Math.round((s.high+s.pct+Math.round(s.pass)+s.chk)/4),gr=idx>=80?"Tốt":idx>=60?"Khá":"Cần tăng tốc";
+ var st={"Chưa làm":0,"Đang làm":0,"Hoàn thành":0};D.task.forEach(function(x){st[x.st]=(st[x.st]||0)+1});
+ var mc={},mx=1;MODS.forEach(function(m){mc[m.n]=D[m.id].length;mx=Math.max(mx,D[m.id].length)});
+ var al=[],late=D.task.filter(function(x){return x.st!=="Hoàn thành"&&x.due&&x.due<today});
+ late.forEach(function(x){al.push("Quá hạn: "+esc(x.title)+" (phụ trách "+esc(x.owner)+", hạn "+esc(x.due)+")")});
+ D.gv.filter(function(g){return g.level==="Cơ bản"&&!(g.pair||"").trim()}).forEach(function(g){al.push("Chưa có cặp đồng hành: "+esc(g.name)+" (mức cơ bản)")});
+ var nc=D.ai.filter(function(x){return x.chk!=="Đã kiểm chứng"}).length;if(nc)al.push(nc+" lượt dùng AI chưa được kiểm chứng nội dung");
+ D.obs.filter(function(x){return num(x.score)>0&&num(x.score)<7}).forEach(function(x){al.push("Tiết dự giờ cần hỗ trợ: "+esc(x.teacher)+" – "+esc(x.lesson)+" ("+esc(x.score)+" điểm)")});
+ var k=[[s.gv,"giáo viên"],[s.obs,"tiết dự giờ"],[s.meet,"buổi sinh hoạt"],[s.res,"học liệu số"],[s.prod,"sản phẩm số"],[s.min,"phút tiết kiệm nhờ AI"]];
+ var ts=tstat();
+ return '<div class="hero"><div><h2>Tổ '+esc(S.team||"chuyên môn")+'</h2><p>'+esc(S.school||"Nhập tên trường ở đầu trang")+' · Cập nhật '+new Date().toLocaleDateString("vi-VN")+'</p><p>Chỉ số vận hành là trung bình bốn chỉ số: năng lực số, tiến độ, kết quả khảo sát, kiểm chứng AI.</p></div><div class="idx"><span>Chỉ số vận hành</span><b>'+idx+'</b><span>'+gr+'</span></div></div>'+
+ '<div class="panel"><div class="rings">'+ring(s.high,"Năng lực số từ mức vận dụng")+ring(s.pct,"Tiến độ công việc")+ring(s.pass,"Tỉ lệ đạt khảo sát")+ring(s.chk,"Nội dung AI đã kiểm chứng")+'</div></div>'+
+ '<div class="kpis">'+k.map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div>'+
+ '<div class="g2"><div class="panel"><h2>Bản đồ năng lực số</h2>'+bars(s.lv,s.gv)+'</div><div class="panel"><h2>Trạng thái công việc</h2>'+bars(st,s.task)+'</div></div>'+
+ '<div class="panel"><h2>Cảnh báo quản trị</h2>'+(al.length?al.map(function(t){return '<div class="al">'+t+'</div>'}).join(""):'<div class="al ok">Chưa có cảnh báo. Các chỉ số đang vận hành ổn định.</div>')+'</div>'+
+ '<div class="panel wrap"><h2>Theo dõi từng giáo viên</h2>'+(ts.length?'<table><thead><tr><th>Giáo viên</th><th>Năng lực số</th><th>Dự giờ</th><th>Điểm TB</th><th>Việc hoàn thành</th><th>Phút AI</th><th>Sản phẩm số</th></tr></thead><tbody>'+ts.map(function(t){return '<tr><td>'+esc(t.n)+'</td><td><span class="tag">'+esc(t.lv)+'</span></td><td>'+t.ob+'</td><td>'+t.sc+'</td><td>'+t.tk+'</td><td>'+t.ai+'</td><td>'+t.pr+'</td></tr>'}).join("")+'</tbody></table>':'<div class="empty">Thêm giáo viên ở tab 2 để xem bảng theo dõi.</div>')+'<p class="note">Bảng khớp dữ liệu theo họ tên, nên hãy nhập tên giáo viên thống nhất ở mọi phân hệ.</p></div>'+
+ '<div class="panel"><h2>Khối lượng dữ liệu theo phân hệ</h2>'+bars(mc,mx)+'</div>'+
+ '<div class="panel"><h2>Quy tắc 5 không khi dùng AI</h2>1. Không nhập thông tin cá nhân của học sinh.<br>2. Không dùng nguyên văn kết quả của AI khi chưa kiểm chứng.<br>3. Không để AI chấm, đánh giá thay hoàn toàn.<br>4. Không dùng nội dung vi phạm bản quyền.<br>5. Không để AI thay thế vai trò của giáo viên.</div>'+
+ '<p class="note">Dòng có dấu “mẫu” là dữ liệu minh họa; hãy thay bằng dữ liệu thực của tổ.</p>'}
+function field(f,m){var id="i_"+f[0],t=f[2];
+ if(t==="sel")return '<label>'+f[1]+'<select id="'+id+'">'+f[3].map(function(o){return '<option>'+o+'</option>'}).join("")+'</select></label>';
+ if(t==="area")return '<label>'+f[1]+'<textarea id="'+id+'"></textarea></label>';
+ return '<label>'+f[1]+'<input id="'+id+'" type="'+(t==="num"?"number":t)+'"'+(t==="num"?' step="0.1"':'')+'></label>'}
+function modView(m){var rows=D[m.id];
+ var h='<h2>'+m.n+'</h2><div class="panel"><form class="f" id="frm">'+m.f.map(function(f){return field(f)}).join("")+'<div style="align-self:end"><button class="btn" type="submit">Thêm mới</button></div></form></div>';
+ h+='<div class="panel wrap">'+(rows.length?'<table><thead><tr>'+m.f.map(function(f){return '<th>'+f[1]+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr>'+m.f.map(function(f,j){var v=esc(r[f[0]]);return '<td>'+(f[2]==="sel"?'<span class="tag">'+v+'</span>':v)+(j===0&&r.sample?' <span class="tag">mẫu</span>':'')+'</td>'}).join("")+'<td><button class="btn d" data-del="'+i+'">'+(S.cf===m.id+i?'Xác nhận xóa':'Xóa')+'</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">Chưa có dữ liệu. Nhập thông tin ở biểu mẫu phía trên để bắt đầu.</div>')+'</div>';
+ return h}
+function report(){var s=stats(),sc=(document.getElementById("school")||{}).value||"…",tm=(document.getElementById("team")||{}).value||"…";
+ return "BÁO CÁO NHANH KẾT QUẢ CHUYỂN ĐỔI SỐ CỦA TỔ "+tm.toUpperCase()+" – "+sc+"\n(Số liệu tổng hợp tự động từ ứng dụng quản lý tổ chuyên môn số, ngày "+new Date().toLocaleDateString("vi-VN")+")\n\n"+
+ "1. Năng lực số: tổ có "+s.gv+" giáo viên, trong đó "+s.lv["Cơ bản"]+" giáo viên ở mức cơ bản, "+s.lv["Vận dụng"]+" ở mức vận dụng, "+s.lv["Sáng tạo"]+" ở mức sáng tạo; tỉ lệ đạt mức vận dụng trở lên là "+s.high+"%.\n"+
+ "2. Quản trị chuyên môn: hoàn thành "+s.done+"/"+s.task+" đầu việc ("+s.pct+"%); tổ chức "+s.meet+" buổi sinh hoạt chuyên môn; thực hiện "+s.obs+" tiết dự giờ, thao giảng"+(s.obs?" với điểm trung bình "+f1(s.obsAvg)+"/10":"")+".\n"+
+ "3. Chất lượng học tập: đã tổ chức "+s.test+" đợt kiểm tra, khảo sát"+(s.test?", tỉ lệ đạt bình quân "+f1(s.pass)+"%":"")+".\n"+
+ "4. Học liệu và sản phẩm số: xây dựng "+s.res+" học liệu số dùng chung và "+s.prod+" sản phẩm số giải quyết vấn đề thực tiễn.\n"+
+ "5. Ứng dụng AI: ghi nhận "+s.ai+" lượt dùng AI theo quy trình Soạn – Kiểm – Duyệt – Dùng, tiết kiệm khoảng "+s.min+" phút soạn bài; "+s.chk+"% lượt dùng đã được giáo viên kiểm chứng nội dung.\n\n"+
+ "Nhận định: AI và công nghệ giữ vai trò hỗ trợ, giáo viên là người kiểm chứng và quyết định; thời gian tiết kiệm được dành cho việc chăm lo, đổi mới hoạt động dạy học."}
+function repView(){var s=stats();
+ return '<h2>Báo cáo và KPI tự động</h2><div class="kpis">'+[[s.high+"%","giáo viên đạt mức vận dụng trở lên"],[s.pct+"%","tiến độ công việc"],[f1(s.obsAvg),"điểm dự giờ trung bình"],[f1(s.pass)+"%","tỉ lệ đạt khảo sát"],[s.min,"phút tiết kiệm nhờ AI"],[s.chk+"%","lượt dùng AI đã kiểm chứng"]].map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div><div class="panel"><pre id="rp">'+esc(report())+'</pre><div class="row"><button class="btn" id="cp">Sao chép báo cáo</button><span class="note" id="cpm"></span></div></div>'+
+ '<div class="panel"><div class="row" style="margin:0"><button class="btn g" id="clr">'+(S.cf==="clr"?'Bấm lần nữa để xóa dữ liệu mẫu':'Xóa dữ liệu mẫu')+'</button><span class="note">Chỉ xóa các dòng có dấu “mẫu”. Để lưu thành PDF, dùng Export → PDF của trang.</span></div></div>'}
+function render(){var m=MODS.filter(function(x){return x.id===cur})[0];
+ document.getElementById("nav").innerHTML=TABS.map(function(t,i){return '<button role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===cur)+'">'+(i+1)+'. '+t[1]+'</button>'}).join("");
+ document.getElementById("main").innerHTML=cur==="dash"?dash():cur==="rep"?repView():modView(m);
+ var fr=document.getElementById("frm");
+ if(fr)fr.onsubmit=function(e){e.preventDefault();var o={};m.f.forEach(function(f){o[f[0]]=document.getElementById("i_"+f[0]).value});
+  if(!o[m.f[0][0]].trim())return document.getElementById("i_"+m.f[0][0]).focus();D[m.id].push(o);save();render()};
+ document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var k=m.id+b.dataset.del;if(S.cf===k){D[m.id].splice(+b.dataset.del,1);S.cf=null;save()}else S.cf=k;render()}});
+ var cp=document.getElementById("cp");if(cp)cp.onclick=function(){var t=document.getElementById("rp").textContent,msg=document.getElementById("cpm");
+  try{navigator.clipboard.writeText(t).then(function(){msg.textContent="Đã sao chép."},function(){sel()})}catch(e){sel()}
+  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById("rp"));var g=getSelection();g.removeAllRanges();g.addRange(r);msg.textContent="Đã bôi đen văn bản, hãy nhấn Ctrl+C."}};
+ var cl=document.getElementById("clr");if(cl)cl.onclick=function(){if(S.cf==="clr"){MODS.forEach(function(x){D[x.id]=D[x.id].filter(function(r){return !r.sample})});S.cf=null;save()}else S.cf="clr";render()}}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest("[data-t]");if(b){cur=b.dataset.t;S.cf=null;render()}};
+["school","team"].forEach(function(id){var el=document.getElementById(id);el.value=S[id]||"";el.oninput=function(){S[id]=el.value;save()}});
+document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+var tm,quiet=false;
+function stt(t){document.getElementById("stt").textContent=t}
+function sched(){if(!S.url||quiet)return;clearTimeout(tm);tm=setTimeout(push,1500)}
+function okUrl(){if(!/^https:\/\/script\.google\.com\//.test(S.url||"")){stt("URL phải bắt đầu bằng https://script.google.com/");return false}return true}
+function push(){if(!okUrl())return;stt("Đang lưu…");
+ var body={key:S.key||"",school:S.school||"",team:S.team||"",data:D,mods:MODS.map(function(m){return{n:m.n,heads:m.f.map(function(f){return f[1]}),rows:D[m.id].map(function(r){return m.f.map(function(f){return r[f[0]]==null?"":r[f[0]]})})}})};
+ fetch(S.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){stt(j.ok?"Đã lưu lúc "+new Date().toLocaleTimeString("vi-VN"):(j.error||"Lỗi khi lưu"))}).catch(function(){stt("Không kết nối được. Kiểm tra URL và quyền truy cập “Bất kỳ ai”.")})}
+function pull(){if(!okUrl())return;stt("Đang tải…");
+ fetch(S.url+(S.key?(S.url.indexOf("?")<0?"?":"&")+"key="+encodeURIComponent(S.key):"")).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)return stt(j.error||"Lỗi khi tải");if(!j.data)return stt("Trang tính còn trống. Bấm Lưu lên để khởi tạo.");
+  quiet=true;D=j.data;MODS.forEach(function(m){D[m.id]=D[m.id]||[]});if(j.school!=null)S.school=j.school;if(j.team!=null)S.team=j.team;save();quiet=false;
+  document.getElementById("school").value=S.school||"";document.getElementById("team").value=S.team||"";render();stt("Đã tải dữ liệu lúc "+new Date().toLocaleTimeString("vi-VN"))}).catch(function(){quiet=false;stt("Không kết nối được. Kiểm tra URL và quyền truy cập “Bất kỳ ai”.")})}
+function syncInit(){var u=document.getElementById("url"),k=document.getElementById("key");u.value=S.url||"";k.value=S.key||"";
+ u.onchange=function(){S.url=u.value.trim();save()};k.onchange=function(){S.key=k.value;save()};
+ document.getElementById("pull").onclick=function(){S.url=u.value.trim();S.key=k.value;save();pull()};
+ document.getElementById("push").onclick=function(){S.url=u.value.trim();S.key=k.value;save();push()};
+ if(S.url)pull()}
+load();
+["school","team"].forEach(function(id){document.getElementById(id).value=S[id]||""});
+render();syncInit();
+</script>
+</body>
+</html>
