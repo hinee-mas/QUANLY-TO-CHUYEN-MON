@@ -173,6 +173,8 @@ function render(){var m=MODS.filter(function(x){return x.id===cur})[0];
 document.getElementById("nav").onclick=function(e){var b=e.target.closest("[data-t]");if(b){cur=b.dataset.t;S.cf=null;render()}};
 ["school","team"].forEach(function(id){var el=document.getElementById(id);el.value=S[id]||"";el.oninput=function(){S[id]=el.value;save()}});
 document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+/* DÁN URL WEB APP VÀO GIỮA HAI DẤU NHÁY KÉP BÊN DƯỚI (cách này ai mở trang cũng tự kết nối) */
+var DEFAULT_URL="",DEFAULT_KEY="";
 var tm,quiet=false;
 function stt(t){document.getElementById("stt").textContent=t}
 function sched(){if(!S.url||quiet)return;clearTimeout(tm);tm=setTimeout(push,1500)}
@@ -185,7 +187,7 @@ function pull(){if(!okUrl())return;stt("Đang tải…");
   if(!j.ok)return stt(j.error||"Lỗi khi tải");if(!j.data)return stt("Trang tính còn trống. Bấm Lưu lên để khởi tạo.");
   quiet=true;D=j.data;MODS.forEach(function(m){D[m.id]=D[m.id]||[]});if(j.school!=null)S.school=j.school;if(j.team!=null)S.team=j.team;save();quiet=false;
   document.getElementById("school").value=S.school||"";document.getElementById("team").value=S.team||"";render();stt("Đã tải dữ liệu lúc "+new Date().toLocaleTimeString("vi-VN"))}).catch(function(){quiet=false;stt("Không kết nối được. Kiểm tra URL và quyền truy cập “Bất kỳ ai”.")})}
-function syncInit(){var u=document.getElementById("url"),k=document.getElementById("key");u.value=S.url||"";k.value=S.key||"";
+function syncInit(){S.url=S.url||DEFAULT_URL;S.key=S.key||DEFAULT_KEY;var u=document.getElementById("url"),k=document.getElementById("key");u.value=S.url||"";k.value=S.key||"";
  u.onchange=function(){S.url=u.value.trim();save()};k.onchange=function(){S.key=k.value;save()};
  document.getElementById("pull").onclick=function(){S.url=u.value.trim();S.key=k.value;save();pull()};
  document.getElementById("push").onclick=function(){S.url=u.value.trim();S.key=k.value;save();push()};
